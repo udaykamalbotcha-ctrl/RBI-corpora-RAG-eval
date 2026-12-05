@@ -34,3 +34,11 @@ PAT.txt
 *.token
 *.env
 .env*
+
+# Generated artefacts
+chroma_db/
+reports/*.json
+master_results.md
+test_*.py
+list_models*.py
+count_recursive.py

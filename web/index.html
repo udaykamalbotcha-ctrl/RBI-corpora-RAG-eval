@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBI Regulatory AI – Fintech Editorial</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient" id="ambient"></div>
+
+  <!-- Sticky top navigation -->
+  <nav class="sticky glass">
+    <div class="badge">RBI Regulatory Corpora RAG</div>
+    <div class="progress" id="progress-indicator">Slide 1 of 5</div>
+    <button id="skipBtn" class="cta glass-glow">Skip to Live Tool →</button>
+  </nav>
+
+  <!-- Stage 1 – Story Slides -->
+  <section id="story" class="snap">
+    <!-- Slide 1 – Hero & Corpus -->
+    <div class="slide" id="slide-1">
+      <div class="hero split">
+        <div class="hero-left">
+          <span class="pill">INTRO • 243 VERIFIED CLAUSES</span>
+          <h1 class="gradient">Regulatory AI for RBI Circulars</h1>
+          <p class="subhead">Instant, clause‑verified answers powered by three core corpora.</p>
+          <button id="launchBtn" class="cta glass-glow">Launch Live Assistant →</button>
+        </div>
+        <div class="hero-right">
+          <div class="preview-card glass">
+            <h3 class="preview-title">Sample Query</h3>
+            <p class="preview-question">"What is the capital charge for credit risk under SA‑CCR?"</p>
+            <div class="preview-metric">
+              <span class="label">Score</span>
+              <span class="value emerald">0.78</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="corpus-grid">
+        <div class="card" onclick="toggleScope(this)">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>CVA Framework Directions (2026)</h3>
+          <p class="scope hidden">Capital‑valuation framework – 98 clauses covering pricing, stress testing, reporting.</p>
+        </div>
+        <div class="card" onclick="toggleScope(this)">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+          <h3>SA‑CCR / Forthcoming Instructions (2025)</h3>
+          <p class="scope hidden">Standardised credit‑risk capital – 72 clauses detailing exposure calculations.</p>
+        </div>
+        <div class="card" onclick="toggleScope(this)">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div>
+          <h3>Amendment Directions (2026)</h3>
+          <p class="scope hidden">Latest amendments – 73 clauses clarifying interpretations and extending prior rules.</p>
+        </div>
+      </div>
+      <div class="scroll-cue">Scroll to explore ↓</div>
+    </div>
+
+    <!-- Slide 2 – Problem Statement -->
+    <div class="slide" id="slide-2">
+      <div class="panel">
+        <span class="eyebrow">THE PROBLEM</span>
+        <h2 class="gradient">Generic LLMs vs. Clause‑Verified RAG</h2>
+        <button id="toggleComp" class="toggle glass">Show Comparison</button>
+        <div id="comparison" class="comparison hidden">
+          <div class="comp-card glass">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l1 21"/></svg></div>
+            <h3>Generic LLM (Risky)</h3>
+            <pre class="code">"The RBI requires banks to …" (invented citation)</pre>
+          </div>
+          <div class="comp-card glass">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+            <h3>Clause‑Verified RAG (Safe)</h3>
+            <pre class="code">"According to Clause 12.3 of the CVA Framework…" (exact paragraph)</pre>
+            <p class="note">Abstention gate @ 0.52 prevents hallucination.</p>
+          </div>
+        </div>
+        <div class="pain-grid">
+          <div class="pain-card glass">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l1 21"/></svg></div>
+            <p>Hallucinated regulations</p>
+          </div>
+          <div class="pain-card glass">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/></svg></div>
+            <p>No provenance</p>
+          </div>
+          <div class="pain-card glass">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6z"/></svg></div>
+            <p>Compliance risk</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 – Audience -->
+    <div class="slide" id="slide-3">
+      <div class="panel">
+        <span class="eyebrow">WHO BENEFITS?</span>
+        <h2 class="gradient">Key Personas</h2>
+        <div class="audience-grid">
+          <div class="aud-card glass">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/></svg></div>
+            <h3>Risk &amp; Compliance Teams</h3>
+            <ul class="bullets">
+              <li>Instant clause lookup saves hours</li>
+              <li>Exact provenance for audit trails</li>
+              <li>Reduced manual interpretation errors</li>
+            </ul>
+          </div>
+          <div class="aud-card glass">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z"/></svg></div>
+            <h3>Auditors &amp; Policy Reviewers</h3>
+            <ul class="bullets">
+              <li>Verifiable evidence for reports</li>
+              <li>Clear citation hierarchy</li>
+              <li>Fast cross‑document verification</li>
+            </ul>
+          </div>
+          <div class="aud-card glass">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h6v6H9z"/></svg></div>
+            <h3>AI / Engineering Evaluators</h3>
+            <ul class="bullets">
+              <li>Benchmarked retrieval metrics</li>
+              <li>Guard‑rail observability</li>
+              <li>Reusable API for internal tooling</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 – Metrics -->
+    <div class="slide" id="slide-4">
+      <div class="panel">
+        <span class="eyebrow">PERFORMANCE METRICS</span>
+        <h2 class="gradient">At a Glance</h2>
+        <div class="metric-grid">
+          <div class="metric-card" data-metric="hit3">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/></svg></div>
+            <span class="value emerald">88.0%</span>
+            <p>Hit@3</p>
+            <p class="expand-hint">Click to inspect ▾</p>
+            <div class="metric-detail hidden">
+              <p><strong>Definition:</strong> Fraction of queries where the correct clause appears in the top three retrieved results.</p>
+              <p><strong>Significance:</strong> Shows the system reliably surfaces relevant regulation fast.</p>
+            </div>
+          </div>
+          <div class="metric-card" data-metric="mrr">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/></svg></div>
+            <span class="value emerald">0.785</span>
+            <p>MRR</p>
+            <p class="expand-hint">Click to inspect ▾</p>
+            <div class="metric-detail hidden">
+              <p><strong>Definition:</strong> Mean Reciprocal Rank – average inverse rank of the first relevant clause.</p>
+              <p><strong>Significance:</strong> Higher values mean the best answer is near‑top.</p>
+            </div>
+          </div>
+          <div class="metric-card" data-metric="faith">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l8-5 8 5"/></svg></div>
+            <span class="value amber">86.1%</span>
+            <p>Faithfulness</p>
+            <p class="expand-hint">Click to inspect ▾</p>
+            <div class="metric-detail hidden">
+              <p><strong>Definition:</strong> Percentage of answers that stay strictly grounded in retrieved RBI text.</p>
+              <p><strong>Significance:</strong> Prevents hallucination and ensures compliance.</p>
+            </div>
+          </div>
+          <div class="metric-card" data-metric="latency">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/></svg></div>
+            <span class="value amber">0.24 s</span>
+            <p>p95 Latency</p>
+            <p class="expand-hint">Click to inspect ▾</p>
+            <div class="metric-detail hidden">
+              <p><strong>Definition:</strong> 95th‑percentile response time across queries.</p>
+              <p><strong>Significance:</strong> Guarantees sub‑second interaction for users.</p>
+            </div>
+          </div>
+          <div class="metric-card" data-metric="gate">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/></svg></div>
+            <span class="value cyan">0.52</span>
+            <p>Cosine Gate</p>
+            <p class="expand-hint">Click to inspect ▾</p>
+            <div class="metric-detail hidden">
+              <p><strong>Definition:</strong> Cosine‑similarity threshold below which the system abstains.</p>
+              <p><strong>Significance:</strong> Blocks low‑confidence answers, protecting against misinformation.</p>
+            </div>
+          </div>
+        </div>
+        <div class="gate-tester">
+          <label for="gateSlider">Test the 0.52 Refusal Gate:</label>
+          <input type="range" id="gateSlider" min="0" max="1" step="0.01" value="0.6" />
+          <div class="gate-meter">
+            <div class="fill" id="gateFill"></div>
+            <div class="threshold" style="left:52%;"></div>
+          </div>
+          <p id="gateResult" class="gate-result"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 – CTA -->
+    <div class="slide" id="slide-5">
+      <div class="panel">
+        <span class="eyebrow">GET STARTED</span>
+        <h2 class="gradient">Launch the Live Regulatory Assistant</h2>
+        <p class="subhead">Experience clause‑verified answers in real time.</p>
+        <button id="launchBtn2" class="cta glass-glow">Launch Live Assistant →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right side navigation dots -->
+  <ul class="nav-dots" id="navDots">
+    <li data-index="0" title="Intro" class="active"></li>
+    <li data-index="1" title="Problem"></li>
+    <li data-index="2" title="Audience"></li>
+    <li data-index="3" title="Metrics"></li>
+    <li data-index="4" title="Launch"></li>
+  </ul>
+
+  <!-- Stage 2 – Workspace -->
+  <section id="workspace" class="workspace" style="display:none;">
+    <header class="workspace-header glass">
+      <button id="backBtn" class="plain">← Back to Overview</button>
+      <span class="corpus-badge glass">243 Clauses • exp_02_recursive</span>
+      <div class="metric-pills">
+        <span class="pill emerald">Hit@3: 0.88</span>
+        <span class="pill emerald">MRR: 0.785</span>
+        <span class="pill cyan">Gate: 0.52</span>
+      </div>
+    </header>
+    <main class="workspace-main">
+      <section class="presets">
+        <h2>Sample Queries</h2>
+        <div class="filter-pills">
+          <button class="filter-pill" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="single">Single‑Clause</button>
+          <button class="filter-pill" data-filter="multi">Multi‑Clause</button>
+          <button class="filter-pill" data-filter="out">Out‑of‑Scope</button>
+        </div>
+        <p class="preset-hint">Choose a category pill above to reveal sample RBI queries, or type your own question below.</p>
+        <div id="preset-chips" class="chip-container"></div>
+        <button id="hideSamples" class="plain hidden">Hide Samples</button>
+      </section>
+      <section class="query-box">
+        <textarea id="question" rows="3" placeholder="Enter your regulatory question…" spellcheck="false"></textarea>
+        <div class="query-controls">
+          <span id="charCount" class="char-count">0/500</span>
+          <button id="clearBtn" class="plain">Clear</button>
+          <button id="submit" class="cta glass-glow">Ask</button>
+        </div>
+        <div id="loadingSkeleton" class="skeleton hidden"></div>
+      </section>
+      <section class="answer" id="answer-section" style="display:none;">
+        <h2>Answer</h2>
+        <div id="statusPill" class="status-pill"></div>
+        <div id="answer-card" class="card glass"></div>
+        <div class="telemetry">
+          <div class="confidence-meter">
+            <div class="meter-bar">
+              <div id="scoreFill" class="fill"></div>
+              <div class="threshold" style="left:52%;"></div>
+            </div>
+            <span id="scoreLabel" class="score-label"></span>
+          </div>
+          <p id="metrics" class="metrics"></p>
+        </div>
+        <h3>Top‑3 Citations</h3>
+        <div id="citations" class="citation-list"></div>
+      </section>
+      <div id="errorBanner" class="error-banner hidden"></div>
+    </main>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
