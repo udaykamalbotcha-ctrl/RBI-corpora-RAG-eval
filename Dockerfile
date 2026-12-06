@@ -17,6 +17,8 @@ RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
 COPY src/ ./src/
 COPY web/ ./web/
 COPY golden_set/ ./golden_set/
+COPY eval/ ./eval/
+COPY data/ ./data/
 
 # Pre-warm the cross-encoder & embedding models during build (optional, speeds first boot)
 ENV HF_HOME=/app/.cache/huggingface \

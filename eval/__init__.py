@@ -17,7 +17,6 @@ from eval.judge import (
     JudgeResult,
     JudgeCalibration,
 )
-from eval.eval_runner import EvaluationRunner
 
 __all__ = [
     "hit_at_k",
@@ -29,3 +28,11 @@ __all__ = [
     "JudgeCalibration",
     "EvaluationRunner",
 ]
+
+
+def __getattr__(name):
+    if name == "EvaluationRunner":
+        from eval.eval_runner import EvaluationRunner
+
+        return EvaluationRunner
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

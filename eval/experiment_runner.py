@@ -25,9 +25,6 @@ repo_root = Path(__file__).resolve().parent.parent
 if str(repo_root) not in sys.path:
     sys.path.insert(0, str(repo_root))
 
-from eval.eval_runner import EvaluationRunner
-
-
 # Standalone Okapi BM25 implementation for zero-dependency hybrid retrieval
 class SimpleBM25:
     """Zero-dependency Okapi BM25 implementation."""
@@ -71,12 +68,6 @@ try:
     from rank_bm25 import BM25Okapi
 except ImportError:
     BM25Okapi = SimpleBM25
-
-# Optional cross‑encoder for reranking
-try:
-    from sentence_transformers import CrossEncoder
-except ImportError:
-    CrossEncoder = None
 
 _encoder_cache = {}
 
@@ -149,11 +140,15 @@ def rerank_with_cross_encoder(query: str, hits: List[Dict[str, Any]], model_name
         return hits
     global _encoder_cache
     encoder = _encoder_cache.get(model_name)
-    if encoder is None and CrossEncoder is not None:
+    if encoder is None:
         try:
+            from sentence_transformers import CrossEncoder
+
             print(f"[Reranker] Loading CrossEncoder '{model_name}'...")
             encoder = CrossEncoder(model_name)
             _encoder_cache[model_name] = encoder
+        except ImportError:
+            return hits
         except Exception as e:
             print(f"[Reranker] Warning: Failed to load '{model_name}': {e}. Continuing with RRF ranks.")
             encoder = None
@@ -177,6 +172,8 @@ def rerank_with_cross_encoder(query: str, hits: List[Dict[str, Any]], model_name
 
 
 def run_all_experiments():
+    from eval.eval_runner import EvaluationRunner
+
     repo_root = Path(__file__).resolve().parent.parent
     reports_dir = repo_root / "reports"
     reports_dir.mkdir(exist_ok=True)
